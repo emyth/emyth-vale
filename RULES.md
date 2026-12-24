@@ -165,7 +165,7 @@ Check. Vale rule `EMyth.PunctAmpersand`.
 
 - Do: Sales and marketing
 - Do: Your P&L
-- Do: SameDay Heating & Air
+- Do: Smith & Sons Plumbing
 - Don’t: Sales & marketing
 
 ## Numbers and money
@@ -310,6 +310,13 @@ Check. Vale rule `EMyth.ListMixedPeriods`.
   >
   > - A 401k.
   > - Dental care
+
+- Don’t:
+
+  > Benefits:
+  >
+  > - A 401k.
+  > - Dental (full)
 
 - Don’t:
 
