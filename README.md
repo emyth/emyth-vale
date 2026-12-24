@@ -15,7 +15,10 @@ and other editors.
 2. Open the extension's options. Replace the configuration with the contents of
    [profile/.vale.ini](profile/.vale.ini).
 3. Press **Sync**. The extension downloads the EMyth style and the packages it builds on.
-4. Turn the extension on for the sites you write in, such as `app.hubspot.com`.
+4. Turn the extension on for the sites you write in, such as `app.hubspot.com`, and set each site's format to
+   **Plain text**. The extension reads the visible text of an editor, so Markdown would misread asterisks, number
+   signs and indented lines. Keep Markdown only for GitHub, where you type Markdown.
+5. It checks the fields you type in, not a page preview.
 
 When we tell you the rules have changed, open the options and press **Sync** again. The extension doesn't check
 for new rules on its own.
