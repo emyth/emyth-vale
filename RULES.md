@@ -383,7 +383,7 @@ Turned on one at a time where they agree with our guides.
 - `Microsoft.Contractions` (Suggestion): Use contractions: we’ll, don’t, there’s (2026; 2020 p11).
 - `write-good.Passive` (Suggestion): Prefer the active voice (2020 p5).
 - `Google.LyHyphens` (Check): No hyphen after an -ly adverb: an easily documented system (2020 p17).
-- `Microsoft.Wordiness` (Suggestion): Plain English: use, not utilize (writing skill).
-- `proselint.CorporateSpeak` (Suggestion): No business-speak (writing skill).
-- `proselint.Cliches` (Suggestion): Say it plainly, in our own words (writing skill).
+- `Microsoft.Wordiness` (Suggestion): Plain English: use, not utilize (EMyth writing guide).
+- `proselint.CorporateSpeak` (Suggestion): No business-speak (EMyth writing guide).
+- `proselint.Cliches` (Suggestion): Say it plainly, in our own words (EMyth writing guide).
 - `Readability.FleschKincaid` (Suggestion): Plain English: flags text above the reading grade the rule sets.

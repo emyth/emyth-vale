@@ -363,9 +363,9 @@ export const PACKAGE_RULES: readonly PackageRule[] = [
   { name: 'Microsoft.Contractions', level: 'suggestion', why: 'Use contractions: we’ll, don’t, there’s (2026; 2020 p11).' },
   { name: 'write-good.Passive', level: 'suggestion', why: 'Prefer the active voice (2020 p5).' },
   { name: 'Google.LyHyphens', level: 'warning', why: 'No hyphen after an -ly adverb: an easily documented system (2020 p17).' },
-  { name: 'Microsoft.Wordiness', level: 'suggestion', why: 'Plain English: use, not utilize (writing skill).' },
-  { name: 'proselint.CorporateSpeak', level: 'suggestion', why: 'No business-speak (writing skill).' },
-  { name: 'proselint.Cliches', level: 'suggestion', why: 'Say it plainly, in our own words (writing skill).' },
+  { name: 'Microsoft.Wordiness', level: 'suggestion', why: 'Plain English: use, not utilize (EMyth writing guide).' },
+  { name: 'proselint.CorporateSpeak', level: 'suggestion', why: 'No business-speak (EMyth writing guide).' },
+  { name: 'proselint.Cliches', level: 'suggestion', why: 'Say it plainly, in our own words (EMyth writing guide).' },
   { name: 'Readability.FleschKincaid', level: 'suggestion', why: 'Plain English: flags text above the reading grade the rule sets.' },
 ];
 

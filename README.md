@@ -1,6 +1,6 @@
 # EMyth Vale style
 
-EMyth's writing rules for [Vale](https://vale.sh), the prose linter: times, dates, punctuation, names and the
+EMyth's writing rules for [Vale](https://vale.sh), the prose linter: times, dates, punctuation, names, spelling and
 words we use. The same rules check our website copy and emails. [RULES.md](RULES.md) lists every rule with examples.
 
 This repo is the only place EMyth's Vale rules are defined. Every EMyth project downloads them from here.

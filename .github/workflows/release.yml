@@ -12,6 +12,11 @@ on:
 permissions:
   contents: write
 
+# Two quick pushes publish in order, so the newest release is always the newest rules.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
