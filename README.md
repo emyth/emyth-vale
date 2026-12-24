@@ -3,8 +3,8 @@
 EMyth's writing rules for [Vale](https://vale.sh), the prose linter: times, dates, punctuation, names and the
 words we use. The same rules check our website copy and emails. [RULES.md](RULES.md) lists every rule with examples.
 
-The files here are generated from EMyth's rules file. Don't edit them by hand: a change made here is overwritten
-by the next update.
+The package files here are generated from EMyth's rules file. Don't edit them by hand: a change made here is
+overwritten by the next update, and EMyth's checks fail while this repo differs from the rules.
 
 ## Use it in your browser
 
@@ -38,8 +38,9 @@ for new rules on its own.
 ## What's in this repo
 
 - `EMyth/`: the package. Its `.vale.ini` turns on the EMyth style and sets the level of each rule we use from
-  Vale's own packages. `styles/EMyth/` holds the rules, `styles/EMythSubject/` the extra rules for email subject
-  lines and `styles/config/vocabularies/EMyth/accept.txt` the names the spellchecker should accept.
+  Vale's own packages. `styles/EMyth/` holds the rules and `styles/config/vocabularies/EMyth/accept.txt` the names
+  the spellchecker should accept. Email subject-line rules aren't here: a browser extension can't tell a subject
+  line from body text, so EMyth checks them where the field is known.
 - `profile/.vale.ini`: the setup people use. It loads Vale's Google, Microsoft, write-good, proselint and
   Readability packages, then the EMyth package from the newest release.
 - `RULES.md`: every rule, its level and examples.
