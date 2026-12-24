@@ -221,13 +221,16 @@ Suggestion · In the email editor. Vale rule `EMyth.TermEmythPerspective`.
 - Do: The EMyth Perspective says systems run the business.
 - Don’t: The EMyth Approach says systems run the business.
 
-### ON and IN go in capitals only where they contrast working on the business with working in it: Work ON It Workshops, work ON your business, not IN it. Anywhere else, emphasis is italics.
+### The workshop is the Work ON It Workshop. Capital ON and IN are for contrasting working on the business with working in it (work ON your business, not IN it); for any other emphasis, use italics.
+
+The check looks only at the workshop’s name. Capitals elsewhere are left to the writer.
 
 Check · Proposed · In the email editor. Vale rule `EMyth.TermWorkOnIt`.
 
 - Do: Join a Work ON It Workshop.
-- Do: Work On It, Not Just In It
+- Do: Work ON your business, not IN it.
 - Don’t: Join a Work On It Workshop.
+- Don’t: Join a Work on it Workshop.
 
 ### Don’t say “fellow members” to the public.
 
