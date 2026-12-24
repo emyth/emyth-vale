@@ -1,0 +1,12 @@
+{
+  "name": "emyth-vale",
+  "private": true,
+  "type": "module",
+  "description": "EMyth's writing rules for Vale. src/rules.ts is the source; everything else is generated from it.",
+  "scripts": {
+    "build": "node src/build.ts",
+    "check": "node src/build.ts --check && node --test src/rules.test.ts",
+    "test": "node --test src/rules.test.ts"
+  },
+  "engines": { "node": ">=26" }
+}

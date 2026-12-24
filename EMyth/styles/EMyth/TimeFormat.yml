@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule time.format) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule time.format.
 # Write a time with a capital AM or PM after a space: 1 PM, 11:30 AM.
-# Status: agreed.
+# Status: agreed. Source: EMyth 2026 (replaces 2020 p13 “4pm” and 2026 “9am”).
 extends: existence
 message: "Write the time as “1 PM” or “11:30 AM”: a space, then capital AM or PM."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

@@ -1,6 +1,6 @@
 # EMyth writing rules
 
-<!-- Generated from EMyth.com design-system/writing/rules.ts by `npm run writing`. Edit rules.ts, not this file. -->
+<!-- Generated from src/rules.ts by `npm run build`. Edit src/rules.ts, not this file. -->
 
 What each rule in the EMyth Vale style checks, with examples. How to install it is in the [README](README.md).
 
@@ -107,7 +107,7 @@ Check. Vale rule `EMyth.DateNumeric`.
 
 ## Punctuation
 
-### No Oxford comma, ever: sales, marketing and finance. (A warning, because a script can’t always tell a list from two clauses.)
+### No Oxford comma, ever: sales, marketing and finance. If a list reads wrong without it, reword the sentence. (A warning, because a script can’t always tell a list from two clauses.)
 
 Check. Vale rule `EMyth.PunctOxfordComma`.
 
@@ -282,7 +282,7 @@ Suggestion. Vale rule `EMyth.WordNumbers`.
 
 ### Use a period on a bullet only if it’s a complete sentence, and keep each list all sentences or all fragments.
 
-A short item that finishes the lead-in takes a period (“Employee benefits include:” then “A 401k.”). Items under a lead-in that is already a full sentence (“You’ll receive the following benefits:” then “401k”) or under a label (“Agenda:”) don’t. The check is a warning: it finds a list that mixes items with and without periods, and you decide which way is right.
+A short item that finishes the lead-in takes a period (“Employee benefits include:” then “A 401k.”). Items under a lead-in that is already a full sentence (“You’ll receive the following benefits:” then “401k”) or under a label don’t. The check is a warning: it finds a list that mixes items with and without periods, and you decide which way is right.
 
 Check. Vale rule `EMyth.ListMixedPeriods`.
 
@@ -367,7 +367,7 @@ Check. Vale rule `EMyth.ListCapitalFirstWord`.
 
 ### Subject lines are sentence case with no period.
 
-Must fix · Email subject lines only: checked in the repo and HubSpot reports, not in this package. Vale rule `EMythSubject.SubjectPeriod`.
+Must fix · Email subject lines only (the EMythSubject style, not in the browser profile). Vale rule `EMythSubject.SubjectPeriod`.
 
 - Do: The battle is real
 - Do: Still want those 30 minutes?
@@ -378,12 +378,12 @@ Must fix · Email subject lines only: checked in the repo and HubSpot reports, n
 
 Turned on one at a time where they agree with our guides.
 
-- `Vale.Spelling` (Check): Catches typos. Names and EMyth terms are in .vale/styles/config/vocabularies/EMyth/accept.txt.
-- `Vale.Repetition` (Must fix): Catches a word typed twice (“the the”).
+- `Vale.Spelling` (Check): Catches typos. EMyth terms are in the EMyth word list; each project adds its own names.
+- `Vale.Repetition` (Must fix): Catches a word typed twice.
 - `Microsoft.Contractions` (Suggestion): Use contractions: we’ll, don’t, there’s (2026; 2020 p11).
 - `write-good.Passive` (Suggestion): Prefer the active voice (2020 p5).
 - `Google.LyHyphens` (Check): No hyphen after an -ly adverb: an easily documented system (2020 p17).
-- `Microsoft.Wordiness` (Suggestion): Plain English: use, not utilize (design skill).
-- `proselint.CorporateSpeak` (Suggestion): No business-speak (design skill).
-- `proselint.Cliches` (Suggestion): Say it plainly, in our own words (design skill).
+- `Microsoft.Wordiness` (Suggestion): Plain English: use, not utilize (writing skill).
+- `proselint.CorporateSpeak` (Suggestion): No business-speak (writing skill).
+- `proselint.Cliches` (Suggestion): Say it plainly, in our own words (writing skill).
 - `Readability.FleschKincaid` (Suggestion): Plain English: flags text above the reading grade the rule sets.

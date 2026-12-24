@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule name.legal-e-myth) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule name.legal-e-myth.
 # Use E-Myth only for the legal name, book titles and “the E-Myth” itself (the myth the books are named for).
-# Status: agreed.
+# Status: agreed. Source: 2020 p26; 2026.
 extends: existence
 message: "Write “EMyth” here. “E-Myth” is only for E-Myth Worldwide, Inc. and book titles."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

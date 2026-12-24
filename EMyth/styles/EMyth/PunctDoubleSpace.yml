@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule punct.double-space) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule punct.double-space.
 # One space after a period.
-# Status: agreed.
+# Status: agreed. Source: 2020 p20.
 extends: existence
 message: "Use one space after the period."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

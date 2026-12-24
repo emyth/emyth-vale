@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule time.needs-zone) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule time.needs-zone.
 # Every time someone schedules around ends with PT (or their own zone when it’s filled in for them).
-# Status: agreed.
+# Status: agreed. Source: EMyth 2026; 2020 p13.
 extends: existence
 message: "Add “PT” after this time, unless it isn’t something people schedule."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

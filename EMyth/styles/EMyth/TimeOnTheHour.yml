@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule time.on-the-hour) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule time.on-the-hour.
 # Leave off :00 for a time on the hour: 1 PM, not 1:00 PM.
-# Status: agreed.
+# Status: agreed. Source: EMyth 2026; 2020 p13.
 extends: existence
 message: "Leave off “:00”: write “%s” without the zeros."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

@@ -1,11 +1,12 @@
 name: Release
 
-# Every push to main that changes the package tests it and publishes EMyth.zip as the newest release.
-# profile/.vale.ini downloads releases/latest/download/EMyth.zip, so people get it on their next sync.
+# Every push to main that changes the rules tests them and publishes EMyth.zip and EMythSubject.zip as the newest
+# release. profile/.vale.ini and every project's .vale.ini download releases/latest/download/, so they get it on
+# their next vale sync (or Sync in the browser extension).
 on:
   push:
     branches: [main]
-    paths: ["EMyth/**", "test/**", ".github/workflows/release.yml"]
+    paths: ["src/**", "EMyth/**", "EMythSubject/**", "test/**", ".github/workflows/release.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,8 +27,15 @@ jobs:
         run: |
           go install github.com/vale-cli/vale/v3/cmd/vale@v3.33.1
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
-      - name: Build EMyth.zip
-        run: zip -qr EMyth.zip EMyth
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26.15.0"
+      - name: Generated files match src/rules.ts, and every example passes
+        run: npm run check
+      - name: Build the zips
+        run: |
+          zip -qr EMyth.zip EMyth
+          zip -qr EMythSubject.zip EMythSubject
       - name: Test the package as the profile loads it
         run: |
           mkdir -p /tmp/try
@@ -47,5 +55,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v$(date -u +%Y.%m.%d)-${GITHUB_RUN_NUMBER}"
-          gh release create "$tag" EMyth.zip --repo "$GITHUB_REPOSITORY" --latest \
+          gh release create "$tag" EMyth.zip EMythSubject.zip --repo "$GITHUB_REPOSITORY" --latest \
             --title "EMyth style $tag" --notes "Built from ${GITHUB_SHA}. Press Sync in the Vale extension to get it."

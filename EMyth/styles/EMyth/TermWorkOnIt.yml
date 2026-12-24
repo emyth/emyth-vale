@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule term.work-on-it) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule term.work-on-it.
 # The workshop is the Work ON It Workshop. Capital ON and IN are for contrasting working on the business with working in it (work ON your business, not IN it); for any other emphasis, use italics.
-# Status: proposed.
+# Status: proposed. Source: EMyth 2026 (wording proposed); 2020 p7 has “Work On It, Not Just In It”.
 extends: existence
 message: "Write “Work ON It Workshop”: capital ON where it contrasts working on the business with working in it."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

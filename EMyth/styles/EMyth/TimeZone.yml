@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule time.zone) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule time.zone.
 # Give times in Pacific Time only, written PT after the time. A time filled in for one person in their own zone keeps that zone: 10 AM – 10:30 AM CT.
-# Status: agreed.
+# Status: agreed. Source: EMyth 2026 (replaces 2020 p13 “PST” and 2026 “10:30am PST/1:30pm EST”).
 extends: existence
 message: "Use Pacific Time only, written “PT” (not “%s”) after the time. Only a time filled in for the reader in their own zone uses another zone."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

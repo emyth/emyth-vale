@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule punct.em-dash-spaces) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule punct.em-dash-spaces.
 # No spaces around an em dash.
-# Status: agreed.
+# Status: agreed. Source: 2020 p18.
 extends: existence
 message: "Take out the spaces around the em dash."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

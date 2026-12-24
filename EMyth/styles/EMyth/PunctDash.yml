@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule punct.dash) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule punct.dash.
 # For an aside, use an em dash with no spaces (—), not a spaced hyphen or two hyphens. A spaced en dash (–) is only for time ranges.
-# Status: agreed.
+# Status: agreed. Source: EMyth 2026; 2020 p17-18; 2026.
 extends: existence
 message: "Use an em dash with no spaces (—) for an aside, not “%s”."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

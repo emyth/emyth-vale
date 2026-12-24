@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule punct.ampersand) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule punct.ampersand.
 # Write “and”, not &, unless it is part of a name (P&L, Q&A).
-# Status: agreed.
+# Status: agreed. Source: 2020 p16.
 extends: existence
 message: "Write “and” instead of “&”, unless it’s part of a name."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

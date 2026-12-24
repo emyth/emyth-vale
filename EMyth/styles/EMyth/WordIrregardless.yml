@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule word.irregardless) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule word.irregardless.
 # Write regardless, never irregardless.
-# Status: agreed.
+# Status: agreed. Source: 2020 p32.
 extends: existence
 message: "Write “regardless”."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

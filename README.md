@@ -3,8 +3,8 @@
 EMyth's writing rules for [Vale](https://vale.sh), the prose linter: times, dates, punctuation, names and the
 words we use. The same rules check our website copy and emails. [RULES.md](RULES.md) lists every rule with examples.
 
-The package files here are generated from EMyth's rules file. Don't edit them by hand: a change made here is
-overwritten by the next update, and EMyth's checks fail while this repo differs from the rules.
+This repo is the only place EMyth's Vale rules are defined. Every EMyth project downloads them from here.
+`src/rules.ts` holds each rule with its examples; everything else is generated from it.
 
 ## Use it in your browser
 
@@ -30,21 +30,42 @@ for new rules on its own.
 3. Run `vale sync` once, and again after the rules change.
 4. Check a file with `vale draft.md`.
 
-## How a new version gets here
+## Use it in a project
 
-1. Change a rule in EMyth's rules file and run its checks.
-2. Write the package into a checkout of this repo:
-   `node design-system/writing/build.ts --package <path to emyth-vale>`.
-3. Push to `main`. The release workflow tests the package and publishes `EMyth.zip` as the newest release, which is
-   what `profile/.vale.ini` downloads.
+Add the packages to the project's `.vale.ini`, then run `vale sync`:
+
+```ini
+StylesPath = .vale/styles
+Packages = Google, Microsoft, write-good, proselint, Readability, https://github.com/emyth/emyth-vale/releases/latest/download/EMyth.zip, https://github.com/emyth/emyth-vale/releases/latest/download/EMythSubject.zip
+
+[*]
+BasedOnStyles = Vale, EMyth
+
+# Files that hold only email subject lines
+[*.subject.md]
+BasedOnStyles = Vale, EMyth, EMythSubject
+```
+
+Run `vale sync` again to get the newest rules. A project keeps its own word list for people's names (a second
+vocabulary, such as `Vocab = EMyth, Team`), never its own rules.
+
+## Change a rule
+
+1. Edit `src/rules.ts`: the rule, its message, at least one bad and one good example, and its source.
+2. Run `npm run build`, then `npm run check` (needs Node 26 and Vale). It fails if a generated file is stale or an
+   example isn't caught the way it should be.
+3. Push to `main` (or open a pull request). The release workflow checks everything again and publishes
+   `EMyth.zip` and `EMythSubject.zip` as the newest release.
 
 ## What's in this repo
 
-- `EMyth/`: the package. Its `.vale.ini` turns on the EMyth style and sets the level of each rule we use from
-  Vale's own packages. `styles/EMyth/` holds the rules and `styles/config/vocabularies/EMyth/accept.txt` the names
-  the spellchecker should accept. Email subject-line rules aren't here: a browser extension can't tell a subject
-  line from body text, so EMyth checks them where the field is known.
-- `profile/.vale.ini`: the setup people use. It loads Vale's Google, Microsoft, write-good, proselint and
-  Readability packages, then the EMyth package from the newest release.
+- `src/rules.ts`: every rule, its examples and its source. `src/build.ts` generates the rest; `src/rules.test.ts`
+  runs the examples through Vale.
+- `EMyth/`: the main package. Its `.vale.ini` turns on the EMyth style and sets the level of each rule we use from
+  Vale's own packages. `styles/EMyth/` holds the rules and `styles/config/vocabularies/EMyth/accept.txt` the brand
+  words the spellchecker should accept.
+- `EMythSubject/`: rules for email subject lines only. The browser profile leaves it out, because a browser
+  extension can't tell a subject line from body text.
+- `profile/.vale.ini`: the setup for the browser extension and for people's own computers.
 - `RULES.md`: every rule, its level and examples.
 - `test/`: a sample the release workflow checks before it publishes.

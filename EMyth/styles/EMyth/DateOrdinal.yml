@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule date.ordinal) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule date.ordinal.
 # No st, nd, rd or th after a date that follows its month: January 4, not January 4th.
-# Status: agreed.
+# Status: agreed. Source: 2020 p11.
 extends: existence
 message: "Drop the ending: “%s” should be the month and number only."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

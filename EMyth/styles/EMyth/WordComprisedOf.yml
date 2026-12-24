@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule word.comprised-of) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule word.comprised-of.
 # Not “comprised of”: the Program comprises seven modules, or is made up of them.
-# Status: agreed.
+# Status: agreed. Source: 2020 p32.
 extends: existence
 message: "Write “comprises” or “is made up of”, not “comprised of”."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md

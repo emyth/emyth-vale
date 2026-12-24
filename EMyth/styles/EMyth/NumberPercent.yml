@@ -1,6 +1,6 @@
-# Generated from design-system/writing/rules.ts (rule number.percent) by npm run writing. Edit rules.ts, not this file.
+# Generated from src/rules.ts by npm run build. Edit src/rules.ts, not this file. Rule number.percent.
 # Use the % sign after a number: 20%, not 20 percent.
-# Status: agreed.
+# Status: agreed. Source: 2020 p12.
 extends: existence
 message: "Use the % sign: “%s”."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
