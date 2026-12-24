@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule time.range) by npm run writing. Edit rules.ts, not this file.
+# Write a time range with AM or PM on both times and a spaced en dash: 1 PM – 2 PM PT.
+# Status: agreed.
+extends: existence
+message: "Write the range as “1 PM – 2 PM PT”: AM or PM on both times and an en dash (–) with a space each side."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: error
+nonword: true
+tokens:
+  - "\\b(?!\\d{1,2}(?::\\d{2})?[ \\u00a0\\u202f](?:AM|PM)[ \\u00a0\\u202f]–[ \\u00a0\\u202f]\\d{1,2}(?::\\d{2})?[ \\u00a0\\u202f](?:AM|PM)\\b)\\d{1,2}(?::\\d{2})?[ \\u00a0\\u202f]?(?:AM|PM|am|pm)?[ \\u00a0\\u202f]?(?:-|–|—|to)[ \\u00a0\\u202f]?\\d{1,2}(?::\\d{2})?[ \\u00a0\\u202f]?(?:AM|PM|am|pm)\\b"

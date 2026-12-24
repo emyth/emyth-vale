@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule date.ordinal) by npm run writing. Edit rules.ts, not this file.
+# No st, nd, rd or th after a date that follows its month: January 4, not January 4th.
+# Status: agreed.
+extends: existence
+message: "Drop the ending: “%s” should be the month and number only."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: error
+nonword: true
+tokens:
+  - "\\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \\d{1,2}(?:st|nd|rd|th)\\b"

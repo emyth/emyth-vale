@@ -1,0 +1,51 @@
+name: Release
+
+# Every push to main that changes the package tests it and publishes EMyth.zip as the newest release.
+# profile/.vale.ini downloads releases/latest/download/EMyth.zip, so people get it on their next sync.
+on:
+  push:
+    branches: [main]
+    paths: ["EMyth/**", "test/**", ".github/workflows/release.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+          cache: false
+      - name: Install Vale
+        run: |
+          go install github.com/vale-cli/vale/v3/cmd/vale@v3.33.1
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Build EMyth.zip
+        run: zip -qr EMyth.zip EMyth
+      - name: Test the package as the profile loads it
+        run: |
+          mkdir -p /tmp/try
+          sed "s#https://github.com/emyth/emyth-vale/releases/latest/download/EMyth.zip#$PWD/EMyth.zip#" profile/.vale.ini > /tmp/try/.vale.ini
+          cp test/sample.md /tmp/try/
+          cd /tmp/try
+          vale sync
+          vale --output JSON --no-exit sample.md > out.json
+          jq -r '.[][] | .Check' out.json | sort -u > found.txt
+          sort -u "$GITHUB_WORKSPACE/test/expected.txt" > want.txt
+          if ! diff want.txt found.txt; then
+            echo "The sample should raise exactly the rules in test/expected.txt."
+            exit 1
+          fi
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(date -u +%Y.%m.%d)-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" EMyth.zip --repo "$GITHUB_REPOSITORY" --latest \
+            --title "EMyth style $tag" --notes "Built from ${GITHUB_SHA}. Press Sync in the Vale extension to get it."

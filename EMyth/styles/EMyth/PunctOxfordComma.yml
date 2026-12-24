@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule punct.oxford-comma) by npm run writing. Edit rules.ts, not this file.
+# No Oxford comma, ever: sales, marketing and finance. (A warning, because a script can’t always tell a list from two clauses.)
+# Status: agreed.
+extends: existence
+message: "No Oxford comma: drop the comma before “and” or “or” at the end of a list."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+nonword: true
+tokens:
+  - "(?<=,(?: [^\\s,.;:!?()]+){1,4}),(?= (?:and|or) (?!(?:you|we|I|it|they|he|she|there|this|that|the|a|an|then|so|now|still|eventually|finally|EMyth)\\b|(?:that|it|there|you|we|they)[’']))"

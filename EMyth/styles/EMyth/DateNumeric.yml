@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule date.numeric) by npm run writing. Edit rules.ts, not this file.
+# Write dates in words for readers: Monday, January 4, 2027, not 1/4/27.
+# Status: agreed.
+extends: existence
+message: "Write the date with the month spelled out, not “%s”."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+nonword: true
+tokens:
+  - "\\b\\d{1,2}\\/\\d{1,2}\\/(?:\\d{4}|\\d{2})\\b"

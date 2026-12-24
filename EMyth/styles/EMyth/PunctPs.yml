@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule punct.ps) by npm run writing. Edit rules.ts, not this file.
+# P.S. is capitals with periods.
+# Status: agreed.
+extends: existence
+message: "Write “P.S.”, not “%s”."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+nonword: true
+tokens:
+  - "(?<![\\w.])(?:PS\\.?|P\\.S|ps\\.?|p\\.s\\.?|Ps\\.?)(?![\\w.])"

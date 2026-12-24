@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule name.legal-e-myth) by npm run writing. Edit rules.ts, not this file.
+# Use E-Myth only for the legal name, book titles and “the E-Myth” itself (the myth the books are named for).
+# Status: agreed.
+extends: existence
+message: "Write “EMyth” here. “E-Myth” is only for E-Myth Worldwide, Inc. and book titles."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+nonword: true
+tokens:
+  - "(?<!\\b[Tt]he )\\bE-Myth\\b(?![ \\u00a0](?:Worldwide|Revisited|Mastery|Manager|Enterprise|Contractor|Physician|Attorney|Accountant|Dentist|Vision|Chiropractor|Bookkeeper|Real Estate|Insurance|Nutritionist|Landscape|Architect|Financial|Optometrist|Veterinarian|Nonprofit))|\\b[Tt]he E-Myth(?= [A-Z])(?! (?:Worldwide|Revisited|Mastery|Manager|Enterprise|Contractor|Physician|Attorney|Accountant|Dentist|Vision|Chiropractor|Bookkeeper|Real Estate|Insurance|Nutritionist|Landscape|Architect|Financial|Optometrist|Veterinarian|Nonprofit))"

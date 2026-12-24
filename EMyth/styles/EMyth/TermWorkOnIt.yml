@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule term.work-on-it) by npm run writing. Edit rules.ts, not this file.
+# ON and IN go in capitals only where they contrast working on the business with working in it: Work ON It Workshops, work ON your business, not IN it. Anywhere else, emphasis is italics.
+# Status: proposed.
+extends: existence
+message: "Write “Work ON It Workshop”: capital ON where it contrasts working on the business with working in it."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+nonword: true
+tokens:
+  - "\\bWork (?:On|on) [Ii]t Workshops?\\b|\\bWork ON it Workshops?\\b"

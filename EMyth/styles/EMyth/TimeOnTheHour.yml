@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule time.on-the-hour) by npm run writing. Edit rules.ts, not this file.
+# Leave off :00 for a time on the hour: 1 PM, not 1:00 PM.
+# Status: agreed.
+extends: existence
+message: "Leave off “:00”: write “%s” without the zeros."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: error
+nonword: true
+tokens:
+  - "\\b\\d{1,2}:00(?=[ \\u00a0\\u202f]?(?:AM|PM|am|pm|a\\.m\\.|p\\.m\\.))"

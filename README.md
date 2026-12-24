@@ -1,0 +1,46 @@
+# EMyth Vale style
+
+EMyth's writing rules for [Vale](https://vale.sh), the prose linter: times, dates, punctuation, names and the
+words we use. The same rules check our website copy and emails. [RULES.md](RULES.md) lists every rule with examples.
+
+The files here are generated from EMyth's rules file. Don't edit them by hand: a change made here is overwritten
+by the next update.
+
+## Use it in your browser
+
+The [Vale browser extension](https://github.com/vale-cli/vale-web) checks text as you type in HubSpot, Google Docs
+and other editors.
+
+1. Install the Vale extension from the Chrome Web Store.
+2. Open the extension's options. Replace the configuration with the contents of
+   [profile/.vale.ini](profile/.vale.ini).
+3. Press **Sync**. The extension downloads the EMyth style and the packages it builds on.
+4. Turn the extension on for the sites you write in, such as `app.hubspot.com`.
+
+When we tell you the rules have changed, open the options and press **Sync** again. The extension doesn't check
+for new rules on its own.
+
+## Use it on your computer
+
+1. Install Vale (`brew install vale` on a Mac).
+2. Save [profile/.vale.ini](profile/.vale.ini) as `.vale.ini` in your project folder (or your home folder).
+3. Run `vale sync` once, and again after the rules change.
+4. Check a file with `vale draft.md`.
+
+## How a new version gets here
+
+1. Change a rule in EMyth's rules file and run its checks.
+2. Write the package into a checkout of this repo:
+   `node design-system/writing/build.ts --package <path to emyth-vale>`.
+3. Push to `main`. The release workflow tests the package and publishes `EMyth.zip` as the newest release, which is
+   what `profile/.vale.ini` downloads.
+
+## What's in this repo
+
+- `EMyth/`: the package. Its `.vale.ini` turns on the EMyth style and sets the level of each rule we use from
+  Vale's own packages. `styles/EMyth/` holds the rules, `styles/EMythSubject/` the extra rules for email subject
+  lines and `styles/config/vocabularies/EMyth/accept.txt` the names the spellchecker should accept.
+- `profile/.vale.ini`: the setup people use. It loads Vale's Google, Microsoft, write-good, proselint and
+  Readability packages, then the EMyth package from the newest release.
+- `RULES.md`: every rule, its level and examples.
+- `test/`: a sample the release workflow checks before it publishes.

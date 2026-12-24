@@ -1,0 +1,11 @@
+# Generated from design-system/writing/rules.ts (rule list.capital-first-word) by npm run writing. Edit rules.ts, not this file.
+# Capitalize the first word of each bullet.
+# Status: agreed.
+extends: existence
+message: "Start each bullet with a capital letter."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+scope: raw
+nonword: true
+tokens:
+  - "(?:^|\\n)(?:[-*]|\\d+\\.) (?:\\*\\*|_)?[a-z](?![A-Z])"

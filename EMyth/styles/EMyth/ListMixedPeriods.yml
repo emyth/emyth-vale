@@ -1,0 +1,11 @@
+# Generated from design-system/writing/rules.ts (rule list.mixed-periods) by npm run writing. Edit rules.ts, not this file.
+# Use a period on a bullet only if it’s a complete sentence, and keep each list all sentences or all fragments.
+# Status: agreed.
+extends: existence
+message: "This list mixes items with and without a final period. Use periods only for complete sentences, and make every item in the list the same."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+scope: raw
+nonword: true
+tokens:
+  - "(?:^|\\n)(?:[-*]|\\d+\\.) [^\\n]*[.?!][”\"’)]*[ \\t]*\\n(?:[-*]|\\d+\\.) [^\\n]*[^.?!”\"’)\\s][ \\t]*(?=\\n|$)|(?:^|\\n)(?:[-*]|\\d+\\.) [^\\n]*[^.?!”\"’)\\s][ \\t]*\\n(?:[-*]|\\d+\\.) [^\\n]*[.?!][”\"’)]*[ \\t]*(?=\\n|$)"

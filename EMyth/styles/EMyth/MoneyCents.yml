@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule money.cents) by npm run writing. Edit rules.ts, not this file.
+# Show cents only when there are some: $50, not $50.00.
+# Status: agreed.
+extends: existence
+message: "Leave off “.00”: write the amount without cents."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: error
+nonword: true
+tokens:
+  - "\\$\\d[\\d,]*\\.00\\b"

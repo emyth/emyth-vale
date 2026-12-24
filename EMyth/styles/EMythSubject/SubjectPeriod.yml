@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule subject.period) by npm run writing. Edit rules.ts, not this file.
+# Subject lines are sentence case with no period.
+# Status: agreed.
+extends: existence
+message: "Take the period off the end of the subject line."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: error
+nonword: true
+tokens:
+  - "\\.\\s*$"

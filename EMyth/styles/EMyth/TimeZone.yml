@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule time.zone) by npm run writing. Edit rules.ts, not this file.
+# Give times in Pacific Time only, written PT after the time. A time filled in for one person in their own zone keeps that zone: 10 AM – 10:30 AM CT.
+# Status: agreed.
+extends: existence
+message: "Use Pacific Time only, written “PT” (not “%s”) after the time. Only a time filled in for the reader in their own zone uses another zone."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: error
+nonword: true
+tokens:
+  - "\\b(?:EST|EDT|ET|CST|CDT|MST|MDT|PST|PDT|UTC|GMT|Eastern Time|Central Time|Mountain Time|Pacific Standard Time|Pacific Daylight Time)\\b|(?<=\\d (?:AM|PM) )(?:Pacific|Eastern|Central|Mountain)(?: Time)?\\b"

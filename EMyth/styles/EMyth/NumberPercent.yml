@@ -1,0 +1,11 @@
+# Generated from design-system/writing/rules.ts (rule number.percent) by npm run writing. Edit rules.ts, not this file.
+# Use the % sign after a number: 20%, not 20 percent.
+# Status: agreed.
+extends: existence
+message: "Use the % sign: “%s”."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+nonword: true
+ignorecase: true
+tokens:
+  - "\\b\\d+(?:\\.\\d+)? ?percent\\b"

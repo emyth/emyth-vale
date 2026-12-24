@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule date.day-abbreviation) by npm run writing. Edit rules.ts, not this file.
+# Spell out days of the week. Where space is short, use three letters with no period: Mon, Tue, Wed, Thu, Fri, Sat, Sun (Mon–Thu).
+# Status: proposed.
+extends: existence
+message: "Spell out the day, or where space is short use three letters with no period (Mon, Tue, Wed, Thu, Fri): not “%s”."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+nonword: true
+tokens:
+  - "\\bM-(?:Th|F)\\b|\\b(?:Tues|Weds|Thur|Thurs)\\b\\.?|\\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\.(?= ?[\\w(–-])"

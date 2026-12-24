@@ -1,0 +1,11 @@
+# Generated from design-system/writing/rules.ts (rule word.irregardless) by npm run writing. Edit rules.ts, not this file.
+# Write regardless, never irregardless.
+# Status: agreed.
+extends: existence
+message: "Write “regardless”."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: error
+nonword: true
+ignorecase: true
+tokens:
+  - "\\birregardless\\b"

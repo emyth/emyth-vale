@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule term.email-lowercase) by npm run writing. Edit rules.ts, not this file.
+# Email addresses are lowercase.
+# Status: agreed.
+extends: existence
+message: "Write the email address in lowercase."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+nonword: true
+tokens:
+  - "\\b[\\w.+-]*[A-Z][\\w.+-]*@[\\w-]+(?:\\.[\\w-]+)+\\b|\\b[\\w.+-]+@[\\w.-]*[A-Z][\\w.-]*\\b"

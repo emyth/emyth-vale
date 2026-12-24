@@ -1,0 +1,11 @@
+# Generated from design-system/writing/rules.ts (rule word.numbers) by npm run writing. Edit rules.ts, not this file.
+# Don’t say “numbers” in general. Say cash, revenue, profit or metrics.
+# Status: agreed.
+extends: existence
+message: "Name what you mean instead of “numbers”: cash, revenue, profit or metrics."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: suggestion
+nonword: true
+ignorecase: true
+tokens:
+  - "\\b(?:your|the|our|my|their) numbers\\b"

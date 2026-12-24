@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule date.month-abbreviation) by npm run writing. Edit rules.ts, not this file.
+# Spell out months: January 4, not Jan 4.
+# Status: agreed.
+extends: existence
+message: "Spell out the month in “%s”."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: error
+nonword: true
+tokens:
+  - "\\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\\.?(?= \\d)"

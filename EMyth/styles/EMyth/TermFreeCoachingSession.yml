@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule term.free-coaching-session) by npm run writing. Edit rules.ts, not this file.
+# Capitalize Free Coaching Session (a lowercase “free” only on purpose, for impact).
+# Status: agreed.
+extends: existence
+message: "Capitalize it: “Free Coaching Session”."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+nonword: true
+tokens:
+  - "\\b[Ff]ree coaching session\\b"

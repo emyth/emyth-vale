@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule term.emyth-perspective) by npm run writing. Edit rules.ts, not this file.
+# Say EMyth Perspective for EMyth’s point of view. The EMyth Approach is only the document of that name.
+# Status: agreed.
+extends: existence
+message: "For EMyth’s point of view, write “EMyth Perspective”. Keep “EMyth Approach” only for the document."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: suggestion
+nonword: true
+tokens:
+  - "\\bEMyth Approach\\b"

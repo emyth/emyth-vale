@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule punct.exclamation) by npm run writing. Edit rules.ts, not this file.
+# Never more than one exclamation point. In an interrobang the question mark comes first: ?!
+# Status: agreed.
+extends: existence
+message: "Use one exclamation point, or “?!”, not “%s”."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: error
+nonword: true
+tokens:
+  - "!{2,}|!\\?|\\?!{2,}"

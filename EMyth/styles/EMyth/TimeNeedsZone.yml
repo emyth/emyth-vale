@@ -1,0 +1,10 @@
+# Generated from design-system/writing/rules.ts (rule time.needs-zone) by npm run writing. Edit rules.ts, not this file.
+# Every time someone schedules around ends with PT (or their own zone when it’s filled in for them).
+# Status: agreed.
+extends: existence
+message: "Add “PT” after this time, unless it isn’t something people schedule."
+link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
+level: warning
+nonword: true
+tokens:
+  - "\\b\\d{1,2}(?::\\d{2})?[ \\u00a0\\u202f](?:AM|PM)\\b(?![ \\u00a0\\u202f]?[-–][ \\u00a0\\u202f]?\\d)(?![ \\u00a0\\u202f](?:PT|ET|CT|MT|EST|EDT|CST|CDT|MST|MDT|PST|PDT|Pacific|Eastern|Central|Mountain|UTC|GMT)\\b)"
