@@ -320,6 +320,14 @@ Check. Vale rule `EMyth.ListMixedPeriods`.
 
 - Don’t:
 
+  > Benefits:
+  >
+  > - A 401k.
+  > - Dental care
+  > - Vision.
+
+- Don’t:
+
   > This week:
   >
   > - Book your call
