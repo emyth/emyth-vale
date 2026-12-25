@@ -36,18 +36,18 @@ Add the packages to the project's `.vale.ini`, then run `vale sync`:
 
 ```ini
 StylesPath = .vale/styles
-Packages = Google, Microsoft, write-good, proselint, Readability, https://github.com/emyth/emyth-vale/releases/latest/download/EMyth.zip, https://github.com/emyth/emyth-vale/releases/latest/download/EMythSubject.zip
+Packages = Google, Microsoft, write-good, proselint, Readability, https://github.com/emyth/emyth-vale/releases/latest/download/EMyth.zip
 
 [*]
 BasedOnStyles = Vale, EMyth
 
-# Files that hold only email subject lines
-[*.subject.md]
-BasedOnStyles = Vale, EMyth, EMythSubject
 ```
 
 Run `vale sync` again to get the newest rules. A project keeps its own word list for people's names (a second
 vocabulary, such as `Vocab = EMyth, Team`), never its own rules.
+
+These rules hold for any text. A rule about one field, such as an email's subject line, belongs in the tool that
+knows the field, or in the EMyth writing guide: Vale only sees text.
 
 ## Change a rule
 
@@ -55,7 +55,7 @@ vocabulary, such as `Vocab = EMyth, Team`), never its own rules.
 2. Run `npm run build`, then `npm run check` (needs Node 26 and Vale). It fails if a generated file is stale or an
    example isn't caught the way it should be.
 3. Push to `main` (or open a pull request). The release workflow checks everything again and publishes
-   `EMyth.zip` and `EMythSubject.zip` as the newest release.
+   `EMyth.zip` as the newest release.
 
 ## What's in this repo
 
@@ -64,8 +64,6 @@ vocabulary, such as `Vocab = EMyth, Team`), never its own rules.
 - `EMyth/`: the main package. Its `.vale.ini` turns on the EMyth style and sets the level of each rule we use from
   Vale's own packages. `styles/EMyth/` holds the rules and `styles/config/vocabularies/EMyth/accept.txt` the brand
   words the spellchecker should accept.
-- `EMythSubject/`: rules for email subject lines only. The browser profile leaves it out, because a browser
-  extension can't tell a subject line from body text.
 - `profile/.vale.ini`: the setup for the browser extension and for people's own computers.
 - `RULES.md`: every rule, its level and examples.
 - `test/`: a sample the release workflow checks before it publishes.

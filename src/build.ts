@@ -1,6 +1,5 @@
 // Generates everything that comes from rules.ts:
 //   EMyth/                 the EMyth package: .vale.ini, styles/EMyth/*.yml and the EMyth word list
-//   EMythSubject/*.yml     rules for email subject lines only (a separate style: the browser extension leaves it out)
 //   profile/.vale.ini      the setup people paste into the Vale browser extension or use as their .vale.ini
 //   RULES.md               every rule with its examples
 //   node src/build.ts          write them
@@ -19,10 +18,9 @@ const HEADER = '# Generated from src/rules.ts by npm run build. Edit src/rules.t
 const VOCAB = ['EMyth', 'Calendly', '(?i)TIME'];
 const q = (s: string) => JSON.stringify(s);
 
-/** Vale's name for a rule: time.format -> EMyth.TimeFormat, subject rules in EMythSubject. */
+/** Vale's name for a rule: time.format -> EMyth.TimeFormat. */
 export function valeName(rule: Rule): string {
-  const name = rule.id.split(/[.-]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('');
-  return `${rule.fields?.every((f) => f === 'subject') ? 'EMythSubject' : 'EMyth'}.${name}`;
+  return 'EMyth.' + rule.id.split(/[.-]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('');
 }
 
 function valeRule(r: Rule): string {
@@ -60,9 +58,7 @@ function guide(): string {
   for (const topic of new Set(RULES.map((r) => r.topic))) {
     lines.push(`## ${topic}`, '');
     for (const r of RULES.filter((x) => x.topic === topic)) {
-      const subject = valeName(r).startsWith('EMythSubject.');
-      const tags = [LEVEL[r.level], r.status === 'proposed' ? 'Proposed' : '',
-        subject ? 'Email subject lines only (the EMythSubject style, not in the browser profile)' : '']
+      const tags = [LEVEL[r.level], r.status === 'proposed' ? 'Proposed' : '']
         .filter(Boolean).join(' · ');
       lines.push(`### ${r.rule}`, '', ...(r.note ? [r.note, ''] : []), `${tags}. Vale rule \`${valeName(r)}\`.`, '');
       for (const g of r.examples.good) lines.push(...example('Do', g));
@@ -83,15 +79,11 @@ function outputs(): Map<string, string> {
     ['EMyth/styles/config/vocabularies/EMyth/accept.txt', VOCAB.join('\n') + '\n'],
     ['profile/.vale.ini', [HEADER,
       '# The EMyth profile: paste it into the Vale browser extension, or use it as your .vale.ini.',
-      '# It leaves out EMythSubject, which only fits email subject lines.',
       'StylesPath = styles', 'MinAlertLevel = suggestion', `Packages = ${[...PACKAGES, `${RELEASE}/EMyth.zip`].join(', ')}`, '',
       '[*]', 'BasedOnStyles = Vale, EMyth', ''].join('\n')],
     ['RULES.md', guide()],
   ]);
-  for (const r of RULES) {
-    const [style, name] = valeName(r).split('.');
-    files.set(style === 'EMyth' ? `EMyth/styles/EMyth/${name}.yml` : `${style}/${name}.yml`, valeRule(r));
-  }
+  for (const r of RULES) files.set(`EMyth/styles/${valeName(r).replace('.', '/')}.yml`, valeRule(r));
   return files;
 }
 
@@ -103,7 +95,7 @@ const walk = (dir: string): string[] => {
 };
 
 const want = outputs();
-const generated = [...walk('EMyth'), ...walk('EMythSubject')];
+const generated = walk('EMyth');
 if (process.argv.includes('--check')) {
   const read = (p: string) => { try { return readFileSync(join(ROOT, p), 'utf8'); } catch { return null; } };
   const stale = [...want].filter(([p, text]) => read(p) !== text).map(([p]) => p);

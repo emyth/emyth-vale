@@ -28,18 +28,15 @@ test('Vale flags every bad example and none of the good ones', () => {
   const dir = mkdtempSync(join(tmpdir(), 'emyth-vale-test-'));
   try {
     cpSync(join(ROOT, 'EMyth/styles/EMyth'), join(dir, 'styles/EMyth'), { recursive: true });
-    cpSync(join(ROOT, 'EMythSubject'), join(dir, 'styles/EMythSubject'), { recursive: true });
     writeFileSync(join(dir, '.vale.ini'), [
       'StylesPath = styles', 'MinAlertLevel = suggestion', '',
       '[*]', 'BasedOnStyles = EMyth', '',
-      '[*.subject.md]', 'BasedOnStyles = EMyth, EMythSubject', '',
     ].join('\n'));
     const cases: { file: string; rule: string; kind: 'bad' | 'good'; text: string }[] = [];
     RULES.forEach((r, i) => {
-      const subject = r.fields?.every((f) => f === 'subject');
       for (const kind of ['bad', 'good'] as const) {
         r.examples[kind].forEach((text, j) => {
-          const file = join(dir, `r${i}-${kind}-${j}.${subject ? 'subject.md' : 'md'}`);
+          const file = join(dir, `r${i}-${kind}-${j}.md`);
           writeFileSync(file, text + '\n');
           cases.push({ file, rule: valeName(r), kind, text });
         });

@@ -363,17 +363,6 @@ Check. Vale rule `EMyth.ListCapitalFirstWord`.
   > - Your results
 
 
-## Email subject lines
-
-### Subject lines are sentence case with no period.
-
-Must fix · Email subject lines only (the EMythSubject style, not in the browser profile). Vale rule `EMythSubject.SubjectPeriod`.
-
-- Do: The battle is real
-- Do: Still want those 30 minutes?
-- Don’t: The battle is real.
-- Don’t: The Challenge starts today. The annual offer ends today.
-
 ## Rules from Vale packages
 
 Turned on one at a time where they agree with our guides.

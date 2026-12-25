@@ -1,5 +1,5 @@
 // EMyth writing rules: the one source for the EMyth Vale style. Edit rules here, nowhere else.
-// `npm run build` turns this file into the packages (EMyth/, EMythSubject/), profile/.vale.ini and RULES.md.
+// `npm run build` turns this file into the EMyth package, profile/.vale.ini and RULES.md.
 // `npm test` runs every example through Vale. Never edit the generated files by hand: `npm run check` fails.
 //
 // Sources, newest first:
@@ -9,6 +9,9 @@
 //
 // status "agreed": the sources agree, or EMyth decided. status "proposed": not confirmed yet.
 // A proposed rule is never an error, so it never fails a check.
+//
+// Only rules that hold for any text belong here. A rule about one field (an email's subject line, a button) is
+// checked by the tool that knows the field, or left to the EMyth writing guide: Vale only sees text.
 //
 // level "error" must be fixed. "warning" is reported and reviewed. "suggestion" is shown in full reports.
 // Patterns are regular expressions for Vale (regexp2: lookarounds work), written so JavaScript reads them the
@@ -31,8 +34,6 @@ export interface Rule {
   pattern: RegExp;
   /** Lower-case wrong word -> right word, for word lists (a Vale substitution rule). */
   swap?: Record<string, string>;
-  /** Where the rule applies. Default: everywhere. "subject" rules go in the EMythSubject style. */
-  fields?: ('subject' | 'body')[];
   /** "raw": the pattern sees the whole Markdown text, list markers and line breaks included (Vale's raw scope). */
   scope?: 'raw';
   examples: { bad: string[]; good: string[] };
@@ -340,16 +341,6 @@ export const RULES: readonly Rule[] = [
     // "iPhone" and other names that start lowercase are fine.
     pattern: /(?<=^|\n)(?:[-*]|\d+\.) (?:\*\*|_)?[a-z](?![A-Z])/g,
     examples: { bad: ['Agenda:\n\n- welcome\n- Your results'], good: ['Agenda:\n\n- Welcome\n- Your results', 'Bring:\n\n- iPhone or laptop\n- Your numbers'] },
-  },
-  // ---------- Subject lines ----------
-  {
-    id: 'subject.period', topic: 'Email subject lines', level: 'error', status: 'agreed',
-    rule: 'Subject lines are sentence case with no period.',
-    message: 'Take the period off the end of the subject line.',
-    source: 'EMyth 2026; 2020 p7',
-    fields: ['subject'],
-    pattern: /\.\s*$/g,
-    examples: { bad: ['The battle is real.', 'The Challenge starts today. The annual offer ends today.'], good: ['The battle is real', 'Still want those 30 minutes?'] },
   },
 ];
 
