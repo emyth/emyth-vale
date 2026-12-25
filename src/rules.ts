@@ -166,12 +166,13 @@ export const RULES: readonly Rule[] = [
     examples: { bad: ['We did it!!', 'Really!?'], good: ['We did it!', 'Really?!'] },
   },
   {
-    id: 'punct.dash', topic: 'Punctuation', level: 'warning', status: 'agreed',
+    id: 'punct.dash', topic: 'Punctuation', level: 'warning', status: 'agreed', scope: 'raw',
     rule: 'For an aside, use an em dash with no spaces (—), not a spaced hyphen or two hyphens. A spaced en dash (–) is only for time ranges.',
     message: 'Use an em dash with no spaces (—) for an aside, not “{match}”.',
     source: 'EMyth 2026; 2020 p17-18; 2026',
-    pattern: /(?<!\b(?:AM|PM)) (?:-|--|–) | (?:-|--|–) (?!\d{1,2}(?::\d{2})? (?:AM|PM)\b)|\w--\w/g,
-    examples: { bad: ['The core experience - meetings and content - matters.', 'Wait--really?', 'Our Team – all of us – helps.'], good: ['The core experience—meetings and content—matters.', 'From 1 PM – 2 PM PT.'] },
+    // Raw, so a hyphen that starts a list item (after a line break, not a space) isn't taken for an aside.
+    pattern: /(?<=\S)(?<!\b(?:AM|PM)) (?:-|--|–) |(?<=\S) (?:-|--|–) (?!\d{1,2}(?::\d{2})? (?:AM|PM)\b)|\w--\w/g,
+    examples: { bad: ['The core experience - meetings and content - matters.', 'Wait--really?', 'Our Team – all of us – helps.'], good: ['The core experience—meetings and content—matters.', 'From 1 PM – 2 PM PT.', 'Here is the list:\n- First item\n  - A nested item\n- Second item'] },
   },
   {
     id: 'punct.em-dash-spaces', topic: 'Punctuation', level: 'warning', status: 'agreed',

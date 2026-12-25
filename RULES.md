@@ -132,6 +132,13 @@ Check. Vale rule `EMyth.PunctDash`.
 
 - Do: The core experience—meetings and content—matters.
 - Do: From 1 PM – 2 PM PT.
+- Do:
+
+  > Here is the list:
+  > - First item
+  >   - A nested item
+  > - Second item
+
 - Don’t: The core experience - meetings and content - matters.
 - Don’t: Wait--really?
 - Don’t: Our Team – all of us – helps.

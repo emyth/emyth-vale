@@ -5,6 +5,7 @@ extends: existence
 message: "Use an em dash with no spaces (—) for an aside, not “%s”."
 link: https://github.com/emyth/emyth-vale/blob/main/RULES.md
 level: warning
+scope: raw
 nonword: true
 tokens:
-  - "(?<!\\b(?:AM|PM)) (?:-|--|–) | (?:-|--|–) (?!\\d{1,2}(?::\\d{2})? (?:AM|PM)\\b)|\\w--\\w"
+  - "(?<=\\S)(?<!\\b(?:AM|PM)) (?:-|--|–) |(?<=\\S) (?:-|--|–) (?!\\d{1,2}(?::\\d{2})? (?:AM|PM)\\b)|\\w--\\w"
